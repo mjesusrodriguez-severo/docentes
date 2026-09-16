@@ -531,8 +531,7 @@ def crear_amonestacion():
             alumno_id=alumno_id,
             profesor_id=current_user.id,
             motivo=motivo,
-            descripcion=descripcion,
-
+            descripcion=descripcion
         )
         db.session.add(amonestacion)
         db.session.commit()

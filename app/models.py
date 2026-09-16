@@ -197,6 +197,12 @@ class ReservaInformatica(db.Model):
     # Relación con Dispositivos (muchos a muchos)
     dispositivos = db.relationship('Dispositivo', secondary='dispositivos_reservados', backref='reservas')
 
+def obtener_curso_academico():
+    ahora = datetime.datetime.now(datetime.timezone.utc)
+    if ahora.month >= 9:
+        return f"{ahora.year}/{ahora.year + 1}"
+    return f"{ahora.year - 1}/{ahora.year}"
+
 class Amonestacion(db.Model):
     __tablename__ = "amonestaciones"
 
@@ -211,7 +217,12 @@ class Amonestacion(db.Model):
     enviado_responsables = db.Column(db.Boolean, default=False)
 
     archivada = db.Column(db.Boolean, default=False, nullable=False)
-    curso_academico = db.Column(db.String(9), nullable=True)
+
+    curso_academico = db.Column(
+        db.String(9),
+        nullable=False,
+        default=obtener_curso_academico
+    )
 
     alumno = db.relationship("Alumno", backref="amonestaciones")
     profesor = db.relationship("Usuario", backref="amonestaciones_hechas")
