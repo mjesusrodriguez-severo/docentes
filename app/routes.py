@@ -511,7 +511,7 @@ def editar_grupo(grupo_id):
 @main_bp.route('/grupo/<int:grupo_id>/alumnos')
 @login_required
 def obtener_alumnos(grupo_id):
-    alumnos = Alumno.query.filter_by(grupo_id=grupo_id).order_by(Alumno.apellidos).all()
+    alumnos = Alumno.query.filter_by(grupo_id=grupo_id, activo=True).order_by(Alumno.apellidos).all()
     alumnos_json = [{'id': a.id, 'nombre': a.nombre + " " + a.apellidos} for a in alumnos]
     return jsonify(alumnos_json)
 
@@ -525,7 +525,7 @@ def crear_amonestacion():
     if request.method == "POST":
         alumno_id = request.form.get("alumno_id")
         motivo = request.form.get("motivo")
-        descripcion = request.form.get("descripcion")  # 👈 Añadir esto
+        descripcion = request.form.get("descripcion")
 
         amonestacion = Amonestacion(
             alumno_id=alumno_id,
