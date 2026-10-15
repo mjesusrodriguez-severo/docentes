@@ -552,9 +552,10 @@ def crear_amonestacion():
             fecha_madrid = datetime.now(tz_madrid)
 
             #ok, respuesta = enviar_amonestacion_whatsapp(telefono=tutor.telefono,amonestacion=amonestacion, fecha_madrid=fecha_madrid)
-            ok, respuesta = enviar_sms_amonestacion_utils(telefono=tutor.telefono,amonestacion=amonestacion)
-            if not ok:
-                flash("Error al enviar SMS al tutor.", "danger")
+            #COMENTADO ESPERANDO A QUE EL NOMBRE SE REGISTRE
+            #ok, respuesta = enviar_sms_amonestacion_utils(telefono=tutor.telefono,amonestacion=amonestacion)
+            #if not ok:
+            #    flash("Error al enviar SMS al tutor.", "danger")
 
         return redirect(url_for("main.crear_amonestacion"))
 
@@ -1456,17 +1457,42 @@ def nueva_sustitucion():
     #    status, respuesta = enviar_sms_esendex(telefono, mensaje)
     #    print("Enviado por SMS (Esendex)")
 
-    ok, status = enviar_sms_esendex(sustituto.telefono, mensaje)
+    #COMENTO LA SIGUIENTE LÍNEA ESPERANDO QUE NOS REGISTREN EL NOMBRE
+    #ok, status = enviar_sms_esendex(sustituto.telefono, mensaje)
+
     #ok, status = enviar_sms_twilio(sustituto.telefono, mensaje)
     #status, respuesta = enviar_whatsapp_sustitucion_twilio(sustituto.telefono, sustitucion)
 
     # Mostrar por pantalla la respuesta de la API (debug)
     #print(f"Respuesta WhatsApp API (status {status}): {respuesta}", "info")
 
-    if status:
-        print("Sustitución creada y mensaje enviado correctamente")
+    # COMENTO EL SIGUIENTE BLOQUE ESPERANDO QUE NOS REGISTREN EL NOMBRE
+    #if status:
+    #    print("Sustitución creada y mensaje enviado correctamente")
+    #else:
+    #    print("Sustitución creada, pero ERROR al enviar mensaje")
+
+    # Enviar email
+    try:
+        msg = Message(
+            subject="JEFATURA DE ESTUDIOS: NUEVA SUSTITUCIÓN",
+            sender=("JEFATURA DE ESTUDIOS", "mpazc@severoochoa.es"),
+            recipients=[sustituto.email],  # <-- Cámbialo por el email del sustituto
+            html=f"""
+                    <h2 style="color:#2c3e50;">Nueva sustitución</h2>
+                    <p>Tienes sustitución en {grupo.nombre}.</p>
+                    <p>día {fecha_dt.strftime('%d/%m/%Y')} de {hora_inicio} a {hora_fin}.</p>
+                    <p>Confirma lectura: {confirmar_url}</p>
+                    <p>Material sustitución: {enlace_material}</p>
+                    <p style="font-size:0.9em; color:#888;">Este mensaje ha sido generado automáticamente por el sistema de sustituciones del centro.</p>
+                    """
+        )
+        mail.send(msg)
+    except Exception as e:
+        print("ERROR EN ENVÍO DE EMAIL:", e)
+        flash("Reserva realizada, pero no se pudo enviar el correo: " + str(e), "warning")
     else:
-        print("Sustitución creada, pero ERROR al enviar mensaje")
+        flash("Reserva realizada correctamente y correo enviado.", "success")
 
     return redirect(url_for("main.ver_sustituciones"))
 
@@ -2553,7 +2579,10 @@ def ver_informe_grupo(mes, grupo_id):
         key=lambda ia: ((ia.alumno.apellidos or '').upper(), (ia.alumno.nombre or '').upper())
     )
 
-    total_alumnos_grupo = Alumno.query.filter_by(grupo_id=grupo_id).count()
+    total_alumnos_grupo = Alumno.query.filter_by(
+        grupo_id=grupo_id,
+        activo=True
+    ).count()
 
     return render_template(
         'absentismo/informe_grupo.html',
