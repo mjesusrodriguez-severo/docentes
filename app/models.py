@@ -94,6 +94,7 @@ class Usuario(UserMixin, db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
     email = db.Column(db.String(150), unique=True, nullable=False)
+    correoeduceuta = db.Column(db.String(150), unique=True, nullable=True)
     nombre = db.Column(db.String(150), nullable=False)
     rol = db.Column(db.Enum('profesor', 'tutor', 'jefatura', 'tic'), nullable=False)
     telefono = db.Column(db.String(20))

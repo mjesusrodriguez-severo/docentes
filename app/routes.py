@@ -151,11 +151,12 @@ def listar_usuarios():
 def nuevo_usuario():
     if request.method == "POST":
         email = request.form["email"]
+        correoeduceuta = request.form.get("correoeduceuta") or None
         nombre = request.form["nombre"]
         rol = request.form["rol"]
         telefono = request.form["telefono"]
 
-        nuevo = Usuario(email=email, nombre=nombre, rol=rol, telefono=telefono)
+        nuevo = Usuario(email=email, correoeduceuta=correoeduceuta, nombre=nombre, rol=rol, telefono=telefono)
         db.session.add(nuevo)
         db.session.commit()
         flash("Usuario añadido correctamente.")
@@ -173,6 +174,7 @@ def editar_usuario(usuario_id):
         usuario.nombre = request.form["nombre"]
         usuario.rol = request.form["rol"]
         usuario.telefono = request.form["telefono"]
+        usuario.correoeduceuta = request.form.get("correoeduceuta") or None
         usuario.enlace_materiales = request.form.get("enlace_materiales")
 
         db.session.commit()
@@ -1476,7 +1478,8 @@ def nueva_sustitucion():
     try:
         msg = Message(
             subject=f"Nueva sustitución · {grupo.nombre} · {fecha_dt.strftime('%d/%m/%Y')}",
-            recipients=[sustituto.email],
+            recipients=[correo for correo in [sustituto.email, sustituto.correoeduceuta]
+                        if correo],
             html=f"""
             <!DOCTYPE html>
             <html>

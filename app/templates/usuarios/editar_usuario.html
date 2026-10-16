@@ -13,6 +13,10 @@
             <label>Email</label>
             <input type="email" class="form-control" value="{{ usuario.email }}" disabled>
           </div>
+        <div class="mb-3">
+            <label for="correoeduceuta" class="form-label">Correo EduCeuta</label>
+            <input type="email" name="correoeduceuta" id="correoeduceuta" class="form-control" value="{{ usuario.correoeduceuta or '' }}" placeholder="usuario@educeuta.es">
+        </div>
           <div class="mb-3">
             <label>Nombre</label>
             <input type="text" name="nombre" class="form-control" value="{{ usuario.nombre }}" required>
