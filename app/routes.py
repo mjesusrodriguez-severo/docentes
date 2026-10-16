@@ -2320,9 +2320,9 @@ def calcular_anio_academico(mes):
     mes = mes.lower()
     ahora = datetime.now()
     if mes in ["septiembre", "octubre", "noviembre", "diciembre"]:
-        return 2025
-    else:
         return 2026
+    else:
+        return 2027
 
 @main_bp.route("/absentismo")
 @login_required
@@ -2417,9 +2417,9 @@ def exportar_absentismo():
         JOIN grupos g ON g.id = a.grupo_id
         JOIN informe_faltas inf ON inf.id = ia.informe_id
         WHERE (
-            (inf.anio = 2025 AND inf.mes IN ('septiembre', 'octubre', 'noviembre', 'diciembre'))
+            (inf.anio = 2026 AND inf.mes IN ('septiembre', 'octubre', 'noviembre', 'diciembre'))
             OR
-            (inf.anio = 2026 AND inf.mes IN ('enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio'))
+            (inf.anio = 2027 AND inf.mes IN ('enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio'))
         )
         GROUP BY g.id, a.id
         ORDER BY g.orden, g.nombre, porcentaje_absentismo DESC;
@@ -2430,14 +2430,14 @@ def exportar_absentismo():
     output = BytesIO()
 
     with pd.ExcelWriter(output, engine='openpyxl') as writer:
-        df.to_excel(writer, sheet_name='Absentismo 2025-2026', index=False)
+        df.to_excel(writer, sheet_name='Absentismo 2026-2027', index=False)
 
     output.seek(0)
 
     return send_file(
         output,
         as_attachment=True,
-        download_name='absentismo_2025_2026.xlsx',
+        download_name='absentismo_2026_2027.xlsx',
         mimetype='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
     )
 
