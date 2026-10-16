@@ -1475,17 +1475,137 @@ def nueva_sustitucion():
     # Enviar email
     try:
         msg = Message(
-            subject="JEFATURA DE ESTUDIOS: NUEVA SUSTITUCIÓN",
-            sender=("JEFATURA DE ESTUDIOS", "mpazc@severoochoa.es"),
-            recipients=[sustituto.email],  # <-- Cámbialo por el email del sustituto
+            subject=f"Nueva sustitución · {grupo.nombre} · {fecha_dt.strftime('%d/%m/%Y')}",
+            recipients=[sustituto.email],
             html=f"""
-                    <h2 style="color:#2c3e50;">Nueva sustitución</h2>
-                    <p>Tienes sustitución en {grupo.nombre}.</p>
-                    <p>día {fecha_dt.strftime('%d/%m/%Y')} de {hora_inicio} a {hora_fin}.</p>
-                    <p>Confirma lectura: {confirmar_url}</p>
-                    <p>Material sustitución: {enlace_material}</p>
-                    <p style="font-size:0.9em; color:#888;">Este mensaje ha sido generado automáticamente por el sistema de sustituciones del centro.</p>
-                    """
+            <!DOCTYPE html>
+            <html>
+            <body style="margin:0; padding:0; background-color:#f4f6f8;
+                         font-family:Arial, Helvetica, sans-serif; color:#333333;">
+
+                <table width="100%" cellpadding="0" cellspacing="0"
+                       style="background-color:#f4f6f8; padding:30px 10px;">
+                    <tr>
+                        <td align="center">
+
+                            <table width="600" cellpadding="0" cellspacing="0"
+                                   style="max-width:600px; width:100%; background-color:#ffffff;
+                                          border-radius:10px; overflow:hidden;
+                                          box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+
+                                <!-- Cabecera -->
+                                <tr>
+                                    <td style="background-color:#2c3e50; padding:25px 30px;">
+                                        <h1 style="margin:0; color:#ffffff; font-size:22px;">
+                                            Jefatura de Estudios
+                                        </h1>
+                                        <p style="margin:6px 0 0; color:#dfe6e9; font-size:14px;">
+                                            Colegio Concertado Severo Ochoa
+                                        </p>
+                                    </td>
+                                </tr>
+
+                                <!-- Contenido -->
+                                <tr>
+                                    <td style="padding:30px;">
+
+                                        <h2 style="margin:0 0 20px; color:#2c3e50; font-size:20px;">
+                                            Nueva sustitución asignada
+                                        </h2>
+
+                                        <p style="font-size:16px; line-height:1.6;">
+                                            Hola {sustituto.nombre},
+                                        </p>
+
+                                        <p style="font-size:16px; line-height:1.6;">
+                                            Se te ha asignado la siguiente sustitución:
+                                        </p>
+
+                                        <!-- Datos sustitución -->
+                                        <table width="100%" cellpadding="0" cellspacing="0"
+                                               style="background-color:#f7f8fa;
+                                                      border-radius:8px;
+                                                      margin:20px 0;">
+                                            <tr>
+                                                <td style="padding:20px; line-height:1.9; font-size:15px;">
+                                                    <strong>Grupo:</strong> {grupo.nombre}<br>
+                                                    <strong>Fecha:</strong> {fecha_dt.strftime('%d/%m/%Y')}<br>
+                                                    <strong>Horario:</strong> {hora_inicio} – {hora_fin}
+                                                </td>
+                                            </tr>
+                                        </table>
+
+                                        <p style="font-size:15px; line-height:1.6;">
+                                            Por favor, confirma que has recibido y leído esta notificación.
+                                        </p>
+
+                                        <!-- Botón confirmar -->
+                                        <table cellpadding="0" cellspacing="0" style="margin:25px 0 15px;">
+                                            <tr>
+                                                <td style="background-color:#2c3e50;
+                                                           border-radius:6px;">
+                                                    <a href="{confirmar_url}"
+                                                       style="display:inline-block;
+                                                              padding:13px 22px;
+                                                              color:#ffffff;
+                                                              text-decoration:none;
+                                                              font-weight:bold;
+                                                              font-size:15px;">
+                                                        Confirmar lectura
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        </table>
+
+                                        <!-- Botón material -->
+                                        <table cellpadding="0" cellspacing="0" style="margin:0 0 25px;">
+                                            <tr>
+                                                <td style="border:1px solid #2c3e50;
+                                                           border-radius:6px;">
+                                                    <a href="{enlace_material}"
+                                                       style="display:inline-block;
+                                                              padding:12px 22px;
+                                                              color:#2c3e50;
+                                                              text-decoration:none;
+                                                              font-weight:bold;
+                                                              font-size:15px;">
+                                                        Consultar material de la sustitución
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        </table>
+
+                                        <p style="font-size:13px; color:#777777; line-height:1.5;">
+                                            Si los botones no funcionan, puedes acceder directamente
+                                            desde la plataforma del centro.
+                                        </p>
+
+                                    </td>
+                                </tr>
+
+                                <!-- Pie -->
+                                <tr>
+                                    <td style="background-color:#f4f6f8;
+                                               padding:20px 30px;
+                                               text-align:center;
+                                               color:#888888;
+                                               font-size:12px;
+                                               line-height:1.5;">
+                                        Este mensaje ha sido generado automáticamente por el
+                                        sistema de sustituciones del centro.<br>
+                                        No es necesario responder a este correo.
+                                    </td>
+                                </tr>
+
+                            </table>
+
+                        </td>
+                    </tr>
+                </table>
+
+            </body>
+            </html>
+            """
         )
         mail.send(msg)
     except Exception as e:
