@@ -2344,6 +2344,7 @@ def ver_absentismo_mes(mes):
 
     # Año académico real, dependiendo del mes
     anio_actual = calcular_anio_academico(mes)
+    print(f"DEBUG: mes={mes}, anio={anio_actual}", flush=True)
 
     todos_los_grupos = Grupo.query.order_by(Grupo.orden).all()
 
