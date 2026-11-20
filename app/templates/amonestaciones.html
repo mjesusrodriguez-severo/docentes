@@ -7,7 +7,7 @@
         <h5 class="mb-0 text-uppercase text-secondary">Amonestaciones</h5>
 
         <div class="d-flex gap-2 ms-auto">
-          {% if current_user.rol in ["jefatura", "tic"] %}
+          {% if current_user.rol in ["jefatura"] %}
             <a href="{{ url_for('main.historico_amonestaciones') }}" class="btn btn-outline-secondary">
                 <i class="bi bi-archive"></i> Histórico
             </a>
@@ -125,7 +125,7 @@
 
       <div class="col-md-4">
         <div class="btn-group w-100" role="group" id="filtro-tipo">
-          {% if current_user.rol in ["jefatura", "tic"] %}
+          {% if current_user.rol in ["jefatura"] %}
             <button class="btn btn-light active" data-tipo="todas" onclick="seleccionarFiltroTipo(this)">Todas</button>
             <button class="btn btn-light" data-tipo="pendientes" onclick="seleccionarFiltroTipo(this)">Sin aceptar</button>
             <button class="btn btn-light" data-tipo="pendientes-envio" onclick="seleccionarFiltroTipo(this)">Sin enviar</button>
@@ -202,7 +202,7 @@
       <p class="mb-1"><strong>Descripción:</strong> {{ amonestacion.descripcion }}</p>
 
       <!-- Acciones jefatura -->
-      {% if current_user.rol in ["jefatura", "tic"] %}
+      {% if current_user.rol in ["jefatura"] %}
         {% if amonestacion.estado == 'pendiente' and amonestacion.alumno.responsables %}
           <div class="mt-2 d-flex gap-2 justify-content-end">
               <button class="btn btn-sm btn-outline-success btn-accion-amonestacion"

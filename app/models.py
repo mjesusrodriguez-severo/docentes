@@ -249,7 +249,6 @@ class ReservaSala(db.Model):
 
     usuario = db.relationship("Usuario", backref="reservas_sala")
 
-
 class Incidencia(db.Model):
     __tablename__ = 'incidencias'
 
