@@ -2558,7 +2558,7 @@ def subir_informe(grupo_id, mes):
 @login_required
 def subir_informe(grupo_id, mes):
     grupo = Grupo.query.get_or_404(grupo_id)
-    anio = 2025 if mes in ['septiembre', 'octubre', 'noviembre', 'diciembre'] else 2026
+    anio = calcular_anio_academico(mes)
 
     archivo = request.files.get('archivo')
     if not archivo or archivo.filename == '':
